@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1798597720196,
+  "projectRoot": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "src",
+      "test"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "build": {
+      "path": "build",
+      "purpose": "Build output",
+      "fileCount": 1,
+      "lastAccessed": 1798597720159,
+      "keyFiles": [
+        "built-jar.properties"
+      ]
+    },
+    "dist": {
+      "path": "dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 2,
+      "lastAccessed": 1798597720160,
+      "keyFiles": [
+        "ManagemenStockDapurApp.jar",
+        "README.TXT"
+      ]
+    },
+    "nbproject": {
+      "path": "nbproject",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1798597720160,
+      "keyFiles": [
+        "build-impl.xml",
+        "genfiles.properties",
+        "project.properties",
+        "project.xml"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1798597720161,
+      "keyFiles": []
+    },
+    "test": {
+      "path": "test",
+      "purpose": "Test files",
+      "fileCount": 0,
+      "lastAccessed": 1798597720162,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [],
+  "userDirectives": []
+}

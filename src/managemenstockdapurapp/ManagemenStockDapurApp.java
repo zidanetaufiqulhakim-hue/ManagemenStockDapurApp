@@ -14,7 +14,10 @@ public class ManagemenStockDapurApp {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        System.out.println("Main is running Sucessfully");
+        TabelStockFrame stock = new TabelStockFrame();
+        stock.setLocationRelativeTo(null);
+        stock.setVisible(true);
     }
     
 }

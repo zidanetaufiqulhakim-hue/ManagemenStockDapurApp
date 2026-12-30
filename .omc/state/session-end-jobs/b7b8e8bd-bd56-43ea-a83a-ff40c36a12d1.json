@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "jobId": "5694e862-6a35-4d0f-85bc-5a57c57d28be",
+  "sessionId": "b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1",
+  "scopeKey": "c83315e8039591fcdf6bd0598e2f081a5835029f3f92afa4c485412bb4b5ab9f",
+  "revision": 4,
+  "createdAt": "2026-12-30T03:01:35.965Z",
+  "updatedAt": "2026-12-30T03:01:36.188Z",
+  "producerGraceExpiresAt": "2026-12-30T03:02:05.967Z",
+  "bestEffortDeadlineAt": "2026-12-30T03:02:58.967Z",
+  "producers": {
+    "core": {
+      "state": "prepared",
+      "intentKey": "4a59bfd7d6281ed12b7c357a56c1655d88b2331e5960fbba926a3b42ae594ac2",
+      "payloadDigest": "4a59bfd7d6281ed12b7c357a56c1655d88b2331e5960fbba926a3b42ae594ac2"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-12-30T03:01:35.990Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "45455a3dea9f534c6d25806788f0a034a5bd767ac08ddb4cc248df4e7d0d4897",
+      "payload": {
+        "transcriptPath": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+        "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1",
+          "transcript_path": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+          "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+          "scratchpad_dir": "/private/tmp/claude-501/s/447281614358/scratchpad",
+          "prompt_id": "021187c7-6b0c-4977-ac6a-4a8d62624ad4",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "afd2dade3760a42249d218e658ccdc65cdb101059c58f14d3bf4d38aa5c3e187",
+      "payload": {
+        "transcriptPath": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+        "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1",
+          "transcript_path": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+          "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+          "scratchpad_dir": "/private/tmp/claude-501/s/447281614358/scratchpad",
+          "prompt_id": "021187c7-6b0c-4977-ac6a-4a8d62624ad4",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "completedAt": "2026-12-30T03:01:35.990Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "8eb24d28cd10b4e649b7b6b44bbae1bb87282749a3195b1ffdb57b640dbbe6ce",
+      "payload": {
+        "transcriptPath": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+        "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1",
+          "transcript_path": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+          "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+          "scratchpad_dir": "/private/tmp/claude-501/s/447281614358/scratchpad",
+          "prompt_id": "021187c7-6b0c-4977-ac6a-4a8d62624ad4",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "6922c8d03f5cf9b4421cb17905a67c46cef6321a3bc08f935cb3138f9aad8637",
+      "payload": {
+        "transcriptPath": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+        "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1",
+          "transcript_path": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+          "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+          "scratchpad_dir": "/private/tmp/claude-501/s/447281614358/scratchpad",
+          "prompt_id": "021187c7-6b0c-4977-ac6a-4a8d62624ad4",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "8a07b6e047c9bf23b25b30febf37f588a9ef91c152177dc677979070a6ebae21",
+      "payload": {
+        "transcriptPath": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+        "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1",
+          "transcript_path": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+          "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+          "scratchpad_dir": "/private/tmp/claude-501/s/447281614358/scratchpad",
+          "prompt_id": "021187c7-6b0c-4977-ac6a-4a8d62624ad4",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "70c540417c889f1eebda6e4f8cd47c6747480bcf2276b9e64db7559d3100590e",
+      "payload": {
+        "transcriptPath": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+        "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1",
+          "transcript_path": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+          "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+          "scratchpad_dir": "/private/tmp/claude-501/s/447281614358/scratchpad",
+          "prompt_id": "021187c7-6b0c-4977-ac6a-4a8d62624ad4",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "ef08c21db2fa08a91fe8c12f62486b951c69bbd39b2a97e9b21403009d4ebc3d",
+      "payload": {
+        "transcriptPath": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+        "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1",
+          "transcript_path": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+          "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+          "scratchpad_dir": "/private/tmp/claude-501/s/447281614358/scratchpad",
+          "prompt_id": "021187c7-6b0c-4977-ac6a-4a8d62624ad4",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "11c7a074047bc20d4229770f1678233ef9e716d0a7abc124296ce25efcac8288",
+      "payload": {
+        "transcriptPath": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+        "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1",
+          "transcript_path": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+          "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+          "scratchpad_dir": "/private/tmp/claude-501/s/447281614358/scratchpad",
+          "prompt_id": "021187c7-6b0c-4977-ac6a-4a8d62624ad4",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000
+    },
+    "spawn-next": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "132415034f1d7329073d05ced1a585c220fbfe5d325abaf0b7651dd17d409220",
+      "payload": {
+        "transcriptPath": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+        "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1",
+          "transcript_path": "/Users/zhakim/.claude/projects/-Users-zhakim-NetBeansProjects-ManagemenStockDapurApp/b7b8e8bd-bd56-43ea-a83a-ff40c36a12d1.jsonl",
+          "cwd": "/Users/zhakim/NetBeansProjects/ManagemenStockDapurApp",
+          "scratchpad_dir": "/private/tmp/claude-501/s/447281614358/scratchpad",
+          "prompt_id": "021187c7-6b0c-4977-ac6a-4a8d62624ad4",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000
+    }
+  },
+  "owner": null,
+  "phase": "recoverable-failure",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-12-30T03:01:36.177Z",
+    "ownerNonce": "427990d5-0730-4cc4-b102-05d39198e587"
+  }
+}
