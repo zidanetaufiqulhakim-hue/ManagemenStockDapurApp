@@ -14,10 +14,18 @@ public class ManagemenStockDapurApp {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+        /*Mput, loginFrame nya panggil di main yaitu di public static void main ini, ini supaya saat pertama kali aplikasinya run,
+        yang pertama kali dimunculkan adalah loginFrame nya.
+        
+        */
+        
+        /*
+        Tadi abis ngetes
         System.out.println("Main is running Sucessfully");
         TabelStockFrame stock = new TabelStockFrame();
         stock.setLocationRelativeTo(null);
         stock.setVisible(true);
+        */
     }
     
 }
