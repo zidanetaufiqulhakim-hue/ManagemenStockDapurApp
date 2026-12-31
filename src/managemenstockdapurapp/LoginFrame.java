@@ -26,17 +26,117 @@ public class LoginFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoginPanel = new javax.swing.JPanel();
+        TitleLabel = new javax.swing.JLabel();
+        SubtitleLabel = new javax.swing.JLabel();
+        UsernameLabel = new javax.swing.JLabel();
+        UsernameField = new javax.swing.JTextField();
+        PasswordLabel = new javax.swing.JLabel();
+        PasswordField = new javax.swing.JTextField();
+        LoginButton = new javax.swing.JButton();
+        InfoLabel = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(800, 600));
+
+        LoginPanel.setBackground(new java.awt.Color(243, 232, 218));
+        LoginPanel.setPreferredSize(new java.awt.Dimension(800, 600));
+
+        TitleLabel.setFont(new java.awt.Font("SansSerif", 1, 20)); // NOI18N
+        TitleLabel.setForeground(new java.awt.Color(59, 36, 25));
+        TitleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        TitleLabel.setText("MANAGEMENT STOCK DAPUR");
+
+        SubtitleLabel.setFont(new java.awt.Font("SansSerif", 0, 11)); // NOI18N
+        SubtitleLabel.setForeground(new java.awt.Color(59, 36, 25));
+        SubtitleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        SubtitleLabel.setText("Kitchen Stock Management System.");
+
+        UsernameLabel.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        UsernameLabel.setForeground(new java.awt.Color(59, 36, 25));
+        UsernameLabel.setText("Username");
+
+        UsernameField.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        UsernameField.setPreferredSize(new java.awt.Dimension(300, 35));
+
+        PasswordLabel.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        PasswordLabel.setForeground(new java.awt.Color(59, 36, 25));
+        PasswordLabel.setText("Password");
+
+        PasswordField.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        PasswordField.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
+        PasswordField.setPreferredSize(new java.awt.Dimension(300, 35));
+
+        LoginButton.setBackground(new java.awt.Color(107, 31, 39));
+        LoginButton.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        LoginButton.setForeground(new java.awt.Color(243, 232, 218));
+        LoginButton.setText("LOGIN");
+        LoginButton.setFocusable(false);
+        LoginButton.setPreferredSize(new java.awt.Dimension(300, 40));
+
+        InfoLabel.setForeground(new java.awt.Color(107, 74, 50));
+        InfoLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        InfoLabel.setText("Please enter your account to continue");
+        InfoLabel.setPreferredSize(new java.awt.Dimension(300, 25));
+
+        javax.swing.GroupLayout LoginPanelLayout = new javax.swing.GroupLayout(LoginPanel);
+        LoginPanel.setLayout(LoginPanelLayout);
+        LoginPanelLayout.setHorizontalGroup(
+            LoginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(LoginPanelLayout.createSequentialGroup()
+                .addGroup(LoginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(LoginPanelLayout.createSequentialGroup()
+                        .addGap(251, 251, 251)
+                        .addComponent(TitleLabel))
+                    .addGroup(LoginPanelLayout.createSequentialGroup()
+                        .addGap(296, 296, 296)
+                        .addComponent(SubtitleLabel))
+                    .addGroup(LoginPanelLayout.createSequentialGroup()
+                        .addGap(109, 109, 109)
+                        .addGroup(LoginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(UsernameLabel)
+                            .addComponent(PasswordLabel)
+                            .addComponent(UsernameField, javax.swing.GroupLayout.DEFAULT_SIZE, 573, Short.MAX_VALUE)
+                            .addComponent(PasswordField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(LoginButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addGroup(LoginPanelLayout.createSequentialGroup()
+                        .addGap(246, 246, 246)
+                        .addComponent(InfoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(118, Short.MAX_VALUE))
+        );
+        LoginPanelLayout.setVerticalGroup(
+            LoginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(LoginPanelLayout.createSequentialGroup()
+                .addGap(34, 34, 34)
+                .addComponent(TitleLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(SubtitleLabel)
+                .addGap(57, 57, 57)
+                .addComponent(UsernameLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(UsernameField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(39, 39, 39)
+                .addComponent(PasswordLabel)
+                .addGap(18, 18, 18)
+                .addComponent(PasswordField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(59, 59, 59)
+                .addComponent(LoginButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(InfoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(149, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(LoginPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(LoginPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 594, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -78,5 +178,14 @@ public class LoginFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel InfoLabel;
+    private javax.swing.JButton LoginButton;
+    private javax.swing.JPanel LoginPanel;
+    private javax.swing.JTextField PasswordField;
+    private javax.swing.JLabel PasswordLabel;
+    private javax.swing.JLabel SubtitleLabel;
+    private javax.swing.JLabel TitleLabel;
+    private javax.swing.JTextField UsernameField;
+    private javax.swing.JLabel UsernameLabel;
     // End of variables declaration//GEN-END:variables
 }
