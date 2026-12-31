@@ -9,12 +9,16 @@ package managemenstockdapurapp;
  * @author zhakim
  */
 public class HomeFrame extends javax.swing.JFrame {
-
+    int saldo = 0;
+    int totalPengeluaran = 0;
     /**
      * Creates new form HomeFrame
      */
     public HomeFrame() {
         initComponents();
+        NominalPengeluaranLabel.setText(java.text.NumberFormat
+        .getCurrencyInstance(java.util.Locale.forLanguageTag("id-ID"))
+        .format(totalPengeluaran));
     }
 
     /**
@@ -165,6 +169,11 @@ public class HomeFrame extends javax.swing.JFrame {
         TambahSaldoButton.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         TambahSaldoButton.setForeground(new java.awt.Color(255, 255, 255));
         TambahSaldoButton.setText("Tambah");
+        TambahSaldoButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                TambahSaldoButtonActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout TambahSaldoPanelLayout = new javax.swing.GroupLayout(TambahSaldoPanel);
         TambahSaldoPanel.setLayout(TambahSaldoPanelLayout);
@@ -211,8 +220,8 @@ public class HomeFrame extends javax.swing.JFrame {
             .addGroup(TotalPengeluaranPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(TotalPengeluaranPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(NominalPengeluaranLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 544, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(TotalPengeluaranLabel))
+                    .addComponent(TotalPengeluaranLabel)
+                    .addComponent(NominalPengeluaranLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 281, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         TotalPengeluaranPanelLayout.setVerticalGroup(
@@ -233,25 +242,25 @@ public class HomeFrame extends javax.swing.JFrame {
                 .addComponent(SideBarPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(TambahSaldoPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(TotalSaldoPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(HeadingLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(TotalSaldoPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(TambahSaldoPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(TotalPengeluaranPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(0, 34, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(SideBarPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 605, Short.MAX_VALUE)
+            .addComponent(SideBarPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addComponent(HeadingLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(36, 36, 36)
+                .addGap(61, 61, 61)
                 .addComponent(TotalSaldoPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(77, 77, 77)
+                .addGap(52, 52, 52)
                 .addComponent(TambahSaldoPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 60, Short.MAX_VALUE)
+                .addGap(53, 53, 53)
                 .addComponent(TotalPengeluaranPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(56, 56, 56))
+                .addContainerGap(58, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -262,7 +271,7 @@ public class HomeFrame extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 605, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -275,6 +284,24 @@ public class HomeFrame extends javax.swing.JFrame {
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void TambahSaldoButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TambahSaldoButtonActionPerformed
+        // TODO add your handling code here:
+    try 
+    {
+    String input = InputSaldoField.getText().trim();
+    input = input.replace(".", "");
+    int nominal = Integer.parseInt(input);
+    saldo += nominal;
+    String formatSaldo = java.text.NumberFormat.getCurrencyInstance(java.util.Locale.forLanguageTag("id-ID"))
+    .format(saldo);
+    NominalSaldoLabel.setText(formatSaldo);
+    InputSaldoField.setText("");
+    } 
+    catch (NumberFormatException e) {
+    javax.swing.JOptionPane.showMessageDialog(this,"Masukkan nominal saldo dengan benar!");
+    }
+    }//GEN-LAST:event_TambahSaldoButtonActionPerformed
 
     /**
      * @param args the command line arguments
