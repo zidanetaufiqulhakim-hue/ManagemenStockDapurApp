@@ -4,19 +4,38 @@
  */
 package managemenstockdapurapp;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import java.util.ArrayList;
 
 /**
  *
  * @author zhakim
+ * 
  */
 public class TabelStockFrame extends javax.swing.JFrame {
-
+    
     /**
      * Creates new form TabelStockFrame
      */
+    
+    public static DefaultTableModel tableModel;
+    
+    // Initailisasi Array Publik agar variabel pada kolom tabel bisa digunakan pada seluruh Jframe lainya
+    public static ArrayList<String> item = new ArrayList<>();
+    public static ArrayList<Double> harga = new ArrayList<>();
+    public static ArrayList<Integer> jumlahBeli = new ArrayList<>();
+    public static ArrayList<String> satuanUnit = new ArrayList<>();
+    public static ArrayList<Boolean> statusStock = new ArrayList<>();
+    
     public TabelStockFrame() {
         initComponents();
+        tableModel = (DefaultTableModel) StockDapurTable.getModel();
+        
+        //=== BAGIAN PENGELOLAAN DATA STOCKDAPURTABLE ===
+               
     }
+        
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -203,7 +222,12 @@ public class TabelStockFrame extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+       /*
+    Bagian Pengolahan data Tabel StockDapurTabel
+    */
+   
+    
+    
     private void HomeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HomeButtonActionPerformed
         HomeFrame hf = new HomeFrame();
         hf.setLocationRelativeTo(null);
@@ -224,7 +248,7 @@ public class TabelStockFrame extends javax.swing.JFrame {
         ts.setVisible(true);
         this.setVisible(false);
     }//GEN-LAST:event_StockDapurButtonActionPerformed
-
+    
     private void DaftarBelanjaButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DaftarBelanjaButtonActionPerformed
         DaftarBelanjaFrame db = new DaftarBelanjaFrame();
         db.setLocationRelativeTo(null);
@@ -243,6 +267,7 @@ public class TabelStockFrame extends javax.swing.JFrame {
             lv.setVisible(true);
             this.setVisible(false);
         }
+        
     }//GEN-LAST:event_LogOutButtonActionPerformed
 
     /**
@@ -289,7 +314,7 @@ public class TabelStockFrame extends javax.swing.JFrame {
     private javax.swing.JPanel SideBarPanel;
     private javax.swing.JButton StockDapurButton;
     private javax.swing.JLabel StockDapurHeading;
-    private javax.swing.JTable StockDapurTable;
+    public javax.swing.JTable StockDapurTable;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }

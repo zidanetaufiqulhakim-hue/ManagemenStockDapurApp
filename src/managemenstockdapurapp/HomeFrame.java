@@ -33,10 +33,10 @@ public class HomeFrame extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         SideBarPanel = new javax.swing.JPanel();
         HomeButton = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        InputStockButton = new javax.swing.JButton();
+        TabelStockButton = new javax.swing.JButton();
+        StokBelanjaButton = new javax.swing.JButton();
+        LogOutButton = new javax.swing.JButton();
         HeadingLabel = new javax.swing.JLabel();
         TotalSaldoPanel = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -66,24 +66,39 @@ public class HomeFrame extends javax.swing.JFrame {
             }
         });
 
-        jButton2.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        jButton2.setText("Input Stock");
-        jButton2.setPreferredSize(new java.awt.Dimension(131, 29));
-
-        jButton3.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        jButton3.setText("Stock Dapur ");
-        jButton3.setPreferredSize(new java.awt.Dimension(131, 29));
-
-        jButton4.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        jButton4.setText("Daftar Belanja");
-
-        jButton5.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        jButton5.setForeground(new java.awt.Color(255, 102, 102));
-        jButton5.setText("Log Out");
-        jButton5.setPreferredSize(new java.awt.Dimension(81, 25));
-        jButton5.addActionListener(new java.awt.event.ActionListener() {
+        InputStockButton.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        InputStockButton.setText("Input Stock");
+        InputStockButton.setPreferredSize(new java.awt.Dimension(131, 29));
+        InputStockButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton5ActionPerformed(evt);
+                InputStockButtonActionPerformed(evt);
+            }
+        });
+
+        TabelStockButton.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        TabelStockButton.setText("Stock Dapur ");
+        TabelStockButton.setPreferredSize(new java.awt.Dimension(131, 29));
+        TabelStockButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                TabelStockButtonActionPerformed(evt);
+            }
+        });
+
+        StokBelanjaButton.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        StokBelanjaButton.setText("Daftar Belanja");
+        StokBelanjaButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                StokBelanjaButtonActionPerformed(evt);
+            }
+        });
+
+        LogOutButton.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        LogOutButton.setForeground(new java.awt.Color(255, 102, 102));
+        LogOutButton.setText("Log Out");
+        LogOutButton.setPreferredSize(new java.awt.Dimension(81, 25));
+        LogOutButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                LogOutButtonActionPerformed(evt);
             }
         });
 
@@ -94,14 +109,14 @@ public class HomeFrame extends javax.swing.JFrame {
             .addGroup(SideBarPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(SideBarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(StokBelanjaButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(HomeButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(SideBarPanelLayout.createSequentialGroup()
                         .addGroup(SideBarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(jButton3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jButton2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(TabelStockButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(InputStockButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(jButton5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(LogOutButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         SideBarPanelLayout.setVerticalGroup(
@@ -110,13 +125,13 @@ public class HomeFrame extends javax.swing.JFrame {
                 .addGap(67, 67, 67)
                 .addComponent(HomeButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(InputStockButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(TabelStockButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton4)
+                .addComponent(StokBelanjaButton)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(LogOutButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(50, 50, 50))
         );
 
@@ -279,11 +294,15 @@ public class HomeFrame extends javax.swing.JFrame {
 
     private void HomeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HomeButtonActionPerformed
         // TODO add your handling code here:
+        HomeFrame hf = new HomeFrame();
+        hf.setLocationRelativeTo(null);
+        hf.setVisible(true);
+        this.setVisible(false);
     }//GEN-LAST:event_HomeButtonActionPerformed
 
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+    private void LogOutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogOutButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton5ActionPerformed
+    }//GEN-LAST:event_LogOutButtonActionPerformed
 
     private void TambahSaldoButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TambahSaldoButtonActionPerformed
         // TODO add your handling code here:
@@ -302,6 +321,30 @@ public class HomeFrame extends javax.swing.JFrame {
     javax.swing.JOptionPane.showMessageDialog(this,"Masukkan nominal saldo dengan benar!");
     }
     }//GEN-LAST:event_TambahSaldoButtonActionPerformed
+
+    private void InputStockButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InputStockButtonActionPerformed
+        // TODO add your handling code here:
+        InputStockFrame is = new InputStockFrame();
+        is.setLocationRelativeTo(null);
+        is.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_InputStockButtonActionPerformed
+
+    private void TabelStockButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TabelStockButtonActionPerformed
+        // TODO add your handling code here:
+        TabelStockFrame ts = new TabelStockFrame();
+        ts.setLocationRelativeTo(null);
+        ts.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_TabelStockButtonActionPerformed
+
+    private void StokBelanjaButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StokBelanjaButtonActionPerformed
+        // TODO add your handling code here:
+        DaftarBelanjaFrame db = new DaftarBelanjaFrame();
+        db.setLocationRelativeTo(null);
+        db.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_StokBelanjaButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -342,19 +385,19 @@ public class HomeFrame extends javax.swing.JFrame {
     private javax.swing.JLabel HeadingLabel;
     private javax.swing.JButton HomeButton;
     private javax.swing.JTextField InputSaldoField;
+    private javax.swing.JButton InputStockButton;
+    private javax.swing.JButton LogOutButton;
     private javax.swing.JLabel NominalPengeluaranLabel;
     private javax.swing.JLabel NominalSaldoLabel;
     private javax.swing.JPanel SideBarPanel;
+    private javax.swing.JButton StokBelanjaButton;
+    private javax.swing.JButton TabelStockButton;
     private javax.swing.JButton TambahSaldoButton;
     private javax.swing.JLabel TambahSaldoLabel;
     private javax.swing.JPanel TambahSaldoPanel;
     private javax.swing.JLabel TotalPengeluaranLabel;
     private javax.swing.JPanel TotalPengeluaranPanel;
     private javax.swing.JPanel TotalSaldoPanel;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
