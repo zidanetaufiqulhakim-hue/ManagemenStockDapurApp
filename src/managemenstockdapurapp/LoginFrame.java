@@ -149,15 +149,17 @@ public class LoginFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void LoginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LoginButtonActionPerformed
-     String username = UsernameField.getText();
-String password = PasswordField.getText();
-if (username.equals("admin") && password.equals("123")) {
-    JOptionPane.showMessageDialog(this, "Login Berhasil!");
-    new HomeFrame().setVisible(true);
-    this.dispose();
-} else {
-    JOptionPane.showMessageDialog(this, "Username atau password salah!");
-}
+    String username = UsernameField.getText();
+    String password = PasswordField.getText();
+    HomeFrame hf = new HomeFrame();
+    if (username.equals("admin") && password.equals("123")) {
+        JOptionPane.showMessageDialog(this, "Login Berhasil!");
+        hf.setLocationRelativeTo(null);
+        hf.setVisible(true);
+        this.dispose();
+    } else {
+        JOptionPane.showMessageDialog(this, "Username atau password salah!");
+    }
     }//GEN-LAST:event_LoginButtonActionPerformed
 
     /**
