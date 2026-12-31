@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package managemenstockdapurapp;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -41,9 +42,12 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
         DaftarBelanjaTable = new javax.swing.JTable();
         PengeleluranTeraslisasiPanel = new javax.swing.JPanel();
         PengeluaranTerealisasiFrame = new javax.swing.JLabel();
+        pengeluaranTerealisasiNominal = new javax.swing.JLabel();
         TotalPanel = new javax.swing.JPanel();
         TotalItemLabel = new javax.swing.JLabel();
         TotalHargaLabel = new javax.swing.JLabel();
+        totalItemNominal = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
 
         jCheckBoxMenuItem1.setSelected(true);
         jCheckBoxMenuItem1.setText("jCheckBoxMenuItem1");
@@ -79,13 +83,28 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
 
         StockDapurButton.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         StockDapurButton.setText("Tabel Stock");
+        StockDapurButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                StockDapurButtonActionPerformed(evt);
+            }
+        });
 
         DaftarBelanjaFrame.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         DaftarBelanjaFrame.setText("Daftar Belanja");
+        DaftarBelanjaFrame.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                DaftarBelanjaFrameActionPerformed(evt);
+            }
+        });
 
         LogOutButton.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         LogOutButton.setForeground(new java.awt.Color(255, 102, 102));
         LogOutButton.setText("Log Out");
+        LogOutButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                LogOutButtonActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout SidebarPanelLayout = new javax.swing.GroupLayout(SidebarPanel);
         SidebarPanel.setLayout(SidebarPanelLayout);
@@ -175,13 +194,19 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
         PengeluaranTerealisasiFrame.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         PengeluaranTerealisasiFrame.setText("Pengeluaran Terealisasi");
 
+        pengeluaranTerealisasiNominal.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        pengeluaranTerealisasiNominal.setForeground(new java.awt.Color(255, 0, 0));
+        pengeluaranTerealisasiNominal.setText("0");
+
         javax.swing.GroupLayout PengeleluranTeraslisasiPanelLayout = new javax.swing.GroupLayout(PengeleluranTeraslisasiPanel);
         PengeleluranTeraslisasiPanel.setLayout(PengeleluranTeraslisasiPanelLayout);
         PengeleluranTeraslisasiPanelLayout.setHorizontalGroup(
             PengeleluranTeraslisasiPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PengeleluranTeraslisasiPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(PengeluaranTerealisasiFrame)
+                .addGroup(PengeleluranTeraslisasiPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PengeluaranTerealisasiFrame)
+                    .addComponent(pengeluaranTerealisasiNominal))
                 .addContainerGap(169, Short.MAX_VALUE))
         );
         PengeleluranTeraslisasiPanelLayout.setVerticalGroup(
@@ -189,6 +214,8 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
             .addGroup(PengeleluranTeraslisasiPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(PengeluaranTerealisasiFrame)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(pengeluaranTerealisasiNominal)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -200,15 +227,25 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
         TotalHargaLabel.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         TotalHargaLabel.setText("Total Harga ");
 
+        totalItemNominal.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        totalItemNominal.setText("0");
+
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jLabel1.setText("0");
+
         javax.swing.GroupLayout TotalPanelLayout = new javax.swing.GroupLayout(TotalPanel);
         TotalPanel.setLayout(TotalPanelLayout);
         TotalPanelLayout.setHorizontalGroup(
             TotalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(TotalPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(TotalItemLabel)
+                .addGroup(TotalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(TotalItemLabel)
+                    .addComponent(totalItemNominal))
                 .addGap(83, 83, 83)
-                .addComponent(TotalHargaLabel)
+                .addGroup(TotalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel1)
+                    .addComponent(TotalHargaLabel))
                 .addContainerGap(96, Short.MAX_VALUE))
         );
         TotalPanelLayout.setVerticalGroup(
@@ -218,7 +255,11 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
                 .addGroup(TotalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(TotalHargaLabel)
                     .addComponent(TotalItemLabel))
-                .addContainerGap(39, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(TotalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel1)
+                    .addComponent(totalItemNominal))
+                .addContainerGap(10, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout bgPanelLayout = new javax.swing.GroupLayout(bgPanel);
@@ -240,17 +281,14 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
         bgPanelLayout.setVerticalGroup(
             bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(bgPanelLayout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addComponent(DaftarBelanjaHeading, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addGroup(bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(bgPanelLayout.createSequentialGroup()
-                        .addGap(26, 26, 26)
-                        .addComponent(DaftarBelanjaHeading, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(TotalPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(bgPanelLayout.createSequentialGroup()
-                        .addGap(510, 510, 510)
-                        .addComponent(PengeleluranTeraslisasiPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(PengeleluranTeraslisasiPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(TotalPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -274,11 +312,49 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
 
     private void HomeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HomeButtonActionPerformed
         // TODO add your handling code here:
+        HomeFrame hf = new HomeFrame();
+        hf.setLocationRelativeTo(null);
+        hf.setVisible(true);
+        this.setVisible(false);
     }//GEN-LAST:event_HomeButtonActionPerformed
 
     private void InputStockButonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InputStockButonActionPerformed
         // TODO add your handling code here:
+        InputStockFrame is = new InputStockFrame();
+        is.setLocationRelativeTo(null);
+        is.setVisible(true);
+        this.setVisible(false);
     }//GEN-LAST:event_InputStockButonActionPerformed
+
+    private void StockDapurButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StockDapurButtonActionPerformed
+        // TODO add your handling code here:
+        TabelStockFrame ts = new TabelStockFrame();
+        ts.setLocationRelativeTo(null);
+        ts.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_StockDapurButtonActionPerformed
+
+    private void DaftarBelanjaFrameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DaftarBelanjaFrameActionPerformed
+        // TODO add your handling code here:
+        DaftarBelanjaFrame db = new DaftarBelanjaFrame();
+        db.setLocationRelativeTo(null);
+        db.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_DaftarBelanjaFrameActionPerformed
+
+    private void LogOutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogOutButtonActionPerformed
+        // TODO add your handling code here:
+        int input = JOptionPane.showConfirmDialog(null, "Yakin mau logout?",
+                "Konfirmasi", JOptionPane.YES_NO_OPTION);
+        // 0 is yes; 1=no
+        
+        if(input==0){
+            LoginFrame lv = new LoginFrame();
+            lv.setLocationRelativeTo(null);
+            lv.setVisible(true);
+            this.setVisible(false);
+        }
+    }//GEN-LAST:event_LogOutButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -318,7 +394,7 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton DaftarBelanjaFrame;
     private javax.swing.JLabel DaftarBelanjaHeading;
-    private javax.swing.JTable DaftarBelanjaTable;
+    public javax.swing.JTable DaftarBelanjaTable;
     private javax.swing.JButton HomeButton;
     private javax.swing.JButton InputStockButon;
     private javax.swing.JButton LogOutButton;
@@ -333,6 +409,9 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
     private javax.swing.JCheckBoxMenuItem jCheckBoxMenuItem1;
     private javax.swing.JCheckBoxMenuItem jCheckBoxMenuItem2;
     private javax.swing.JCheckBoxMenuItem jCheckBoxMenuItem3;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel pengeluaranTerealisasiNominal;
+    private javax.swing.JLabel totalItemNominal;
     // End of variables declaration//GEN-END:variables
 }

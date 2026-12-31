@@ -235,7 +235,7 @@ public class TabelStockFrame extends javax.swing.JFrame {
     private void LogOutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogOutButtonActionPerformed
          int input = JOptionPane.showConfirmDialog(null, "Yakin mau logout?",
                 "Konfirmasi", JOptionPane.YES_NO_OPTION);
-        // 0 is yes; 1=no, 2=cancel
+        // 0 is yes; 1=no
         
         if(input==0){
             LoginFrame lv = new LoginFrame();
