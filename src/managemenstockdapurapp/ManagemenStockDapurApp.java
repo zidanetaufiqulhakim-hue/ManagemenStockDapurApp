@@ -19,13 +19,12 @@ public class ManagemenStockDapurApp {
         
         */
         
-        /*
-        Tadi abis ngetes
+        
         System.out.println("Main is running Sucessfully");
-        TabelStockFrame stock = new TabelStockFrame();
-        stock.setLocationRelativeTo(null);
-        stock.setVisible(true);
-        */
+        LoginFrame login = new LoginFrame();
+        login.setLocationRelativeTo(null);
+        login.setVisible(true);
+        
     }
     
 }
