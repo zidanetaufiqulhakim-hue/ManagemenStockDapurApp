@@ -4,6 +4,8 @@
  */
 package managemenstockdapurapp;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author zhakim
@@ -37,7 +39,6 @@ public class LoginFrame extends javax.swing.JFrame {
         InfoLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(800, 600));
 
         LoginPanel.setBackground(new java.awt.Color(243, 232, 218));
         LoginPanel.setPreferredSize(new java.awt.Dimension(800, 600));
@@ -73,6 +74,11 @@ public class LoginFrame extends javax.swing.JFrame {
         LoginButton.setText("LOGIN");
         LoginButton.setFocusable(false);
         LoginButton.setPreferredSize(new java.awt.Dimension(300, 40));
+        LoginButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                LoginButtonActionPerformed(evt);
+            }
+        });
 
         InfoLabel.setForeground(new java.awt.Color(107, 74, 50));
         InfoLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -141,6 +147,18 @@ public class LoginFrame extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void LoginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LoginButtonActionPerformed
+     String username = UsernameField.getText();
+String password = PasswordField.getText();
+if (username.equals("admin") && password.equals("123")) {
+    JOptionPane.showMessageDialog(this, "Login Berhasil!");
+    new HomeFrame().setVisible(true);
+    this.dispose();
+} else {
+    JOptionPane.showMessageDialog(this, "Username atau password salah!");
+}
+    }//GEN-LAST:event_LoginButtonActionPerformed
 
     /**
      * @param args the command line arguments
