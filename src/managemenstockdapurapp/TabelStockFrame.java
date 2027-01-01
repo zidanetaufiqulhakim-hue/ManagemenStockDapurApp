@@ -22,20 +22,24 @@ public class TabelStockFrame extends javax.swing.JFrame {
     
     // Initailisasi Array Publik agar variabel pada kolom tabel bisa digunakan pada seluruh Jframe lainya
     public static ArrayList<String> item = new ArrayList<>();
-    public static ArrayList<Double> harga = new ArrayList<>();
-    public static ArrayList<Integer> jumlahBeli = new ArrayList<>();
-    public static ArrayList<String> satuanUnit = new ArrayList<>();
-    public static ArrayList<Boolean> statusStock = new ArrayList<>();
+    public static ArrayList<Integer> jumlah = new ArrayList<>();
+    public static ArrayList<Object> satuanUnit = new ArrayList<>();
+    public static ArrayList<Boolean> statusKetersediaan = new ArrayList<>();
+    
+    public static int addedRow = 0;
+    
+    public static boolean isAddingNewRow = false;
     
     public TabelStockFrame() {
         initComponents();
         tableModel = (DefaultTableModel) StockDapurTable.getModel();
+        tableModel.setRowCount(TabelStockFrame.addedRow);
         
-        //=== BAGIAN PENGELOLAAN DATA STOCKDAPURTABLE ===
-               
-    }
-        
-}
+       
+        }
+
+                 
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -48,7 +52,6 @@ public class TabelStockFrame extends javax.swing.JFrame {
 
         SideBarPanel = new javax.swing.JPanel();
         HomeButton = new javax.swing.JButton();
-        InputStockButton = new javax.swing.JButton();
         StockDapurButton = new javax.swing.JButton();
         DaftarBelanjaButton = new javax.swing.JButton();
         LogOutButton = new javax.swing.JButton();
@@ -56,6 +59,7 @@ public class TabelStockFrame extends javax.swing.JFrame {
         StockDapurHeading = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         StockDapurTable = new javax.swing.JTable();
+        InputStockButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(800, 600));
@@ -67,14 +71,6 @@ public class TabelStockFrame extends javax.swing.JFrame {
         HomeButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 HomeButtonActionPerformed(evt);
-            }
-        });
-
-        InputStockButton.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
-        InputStockButton.setText("Input Stock");
-        InputStockButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                InputStockButtonActionPerformed(evt);
             }
         });
 
@@ -111,7 +107,6 @@ public class TabelStockFrame extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(SideBarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(HomeButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(InputStockButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(StockDapurButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(DaftarBelanjaButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(LogOutButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -122,11 +117,9 @@ public class TabelStockFrame extends javax.swing.JFrame {
             .addGroup(SideBarPanelLayout.createSequentialGroup()
                 .addGap(67, 67, 67)
                 .addComponent(HomeButton)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(InputStockButton)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(StockDapurButton)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(DaftarBelanjaButton)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(LogOutButton)
@@ -140,33 +133,14 @@ public class TabelStockFrame extends javax.swing.JFrame {
 
         StockDapurTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+
             },
             new String [] {
-                "Item", "Harga", "Jumlah Beli", "Satuan Unit", "Status Stock"
+                "Item", "Jumlah", "Satuan Unit", "Status Ketersediaan"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.Integer.class, java.lang.Double.class, java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.Double.class, java.lang.Object.class, java.lang.Boolean.class
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -174,13 +148,16 @@ public class TabelStockFrame extends javax.swing.JFrame {
             }
         });
         jScrollPane1.setViewportView(StockDapurTable);
-        if (StockDapurTable.getColumnModel().getColumnCount() > 0) {
-            StockDapurTable.getColumnModel().getColumn(0).setHeaderValue("Item");
-            StockDapurTable.getColumnModel().getColumn(1).setHeaderValue("Harga");
-            StockDapurTable.getColumnModel().getColumn(2).setHeaderValue("Jumlah Beli");
-            StockDapurTable.getColumnModel().getColumn(3).setHeaderValue("Satuan Unit");
-            StockDapurTable.getColumnModel().getColumn(4).setHeaderValue("Status Stock");
-        }
+
+        InputStockButton.setBackground(new java.awt.Color(0, 102, 0));
+        InputStockButton.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        InputStockButton.setForeground(new java.awt.Color(255, 255, 255));
+        InputStockButton.setText("Input Stock");
+        InputStockButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                InputStockButtonActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout BgPanelLayout = new javax.swing.GroupLayout(BgPanel);
         BgPanel.setLayout(BgPanelLayout);
@@ -188,21 +165,25 @@ public class TabelStockFrame extends javax.swing.JFrame {
             BgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(BgPanelLayout.createSequentialGroup()
                 .addGap(16, 16, 16)
-                .addGroup(BgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(BgPanelLayout.createSequentialGroup()
-                        .addComponent(StockDapurHeading)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 638, Short.MAX_VALUE))
-                .addContainerGap())
+                .addComponent(StockDapurHeading)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, BgPanelLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(InputStockButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 511, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(23, 23, 23))
         );
         BgPanelLayout.setVerticalGroup(
             BgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(BgPanelLayout.createSequentialGroup()
                 .addGap(17, 17, 17)
                 .addComponent(StockDapurHeading)
-                .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 419, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(14, Short.MAX_VALUE))
+                .addGap(65, 65, 65)
+                .addGroup(BgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(InputStockButton)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(41, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -239,7 +220,6 @@ public class TabelStockFrame extends javax.swing.JFrame {
         InputStockFrame is = new InputStockFrame();
         is.setLocationRelativeTo(null);
         is.setVisible(true);
-        this.setVisible(false);
     }//GEN-LAST:event_InputStockButtonActionPerformed
 
     private void StockDapurButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StockDapurButtonActionPerformed

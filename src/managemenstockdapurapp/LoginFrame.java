@@ -153,7 +153,6 @@ public class LoginFrame extends javax.swing.JFrame {
     String password = PasswordField.getText();
     HomeFrame hf = new HomeFrame();
     if (username.equals("admin") && password.equals("123")) {
-        JOptionPane.showMessageDialog(this, "Login Berhasil!");
         hf.setLocationRelativeTo(null);
         hf.setVisible(true);
         this.dispose();

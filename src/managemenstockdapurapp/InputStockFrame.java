@@ -4,6 +4,8 @@
  */
 package managemenstockdapurapp;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author zhakim
@@ -15,6 +17,11 @@ public class InputStockFrame extends javax.swing.JFrame {
      */
     public InputStockFrame() {
         initComponents();
+        // Ketika pop up frame InputStockFrame ukuran pop up-nya tidak meneutupi elemen
+        setSize(487, 370);
+        setMinimumSize(new java.awt.Dimension(487, 370));
+        // supaya ketika close tidak frame lainya tidak ikut closed
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
     }
 
     /**
@@ -26,53 +33,219 @@ public class InputStockFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
+        bgPanel = new javax.swing.JPanel();
+        namaItemTextField = new javax.swing.JTextField();
+        jumlahTextField = new javax.swing.JTextField();
+        satuanUnitComboBox = new javax.swing.JComboBox<>();
+        namaItemLabel = new javax.swing.JLabel();
+        jumlahLabel = new javax.swing.JLabel();
+        satuanUnitLabel = new javax.swing.JLabel();
+        tambahButton = new javax.swing.JButton();
+        batalButton = new javax.swing.JButton();
+        headingPanel = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(800, 600));
+        setMinimumSize(new java.awt.Dimension(200, 300));
+        setPreferredSize(new java.awt.Dimension(200, 300));
+        setSize(new java.awt.Dimension(200, 300));
 
-        jPanel1.setBackground(new java.awt.Color(107, 31, 39));
-        jPanel1.setPreferredSize(new java.awt.Dimension(143, 572));
+        bgPanel.setMinimumSize(new java.awt.Dimension(487, 232));
 
-        jButton1.setText("jButton1");
+        namaItemTextField.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                namaItemTextFieldActionPerformed(evt);
+            }
+        });
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 131, Short.MAX_VALUE)
-                .addContainerGap())
+        satuanUnitComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Kg", "g", "mg", "Oz", "Liter", "ml", "pcs", "pack" }));
+
+        namaItemLabel.setText("Nama Item");
+
+        jumlahLabel.setText("Jumlah");
+
+        satuanUnitLabel.setText("Satuan Unit");
+
+        tambahButton.setBackground(new java.awt.Color(0, 102, 0));
+        tambahButton.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        tambahButton.setForeground(new java.awt.Color(255, 255, 255));
+        tambahButton.setText("Tambah");
+        tambahButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                tambahButtonActionPerformed(evt);
+            }
+        });
+
+        batalButton.setBackground(new java.awt.Color(204, 0, 0));
+        batalButton.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        batalButton.setForeground(new java.awt.Color(255, 255, 255));
+        batalButton.setText("Batal");
+        batalButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                batalButtonActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout bgPanelLayout = new javax.swing.GroupLayout(bgPanel);
+        bgPanel.setLayout(bgPanelLayout);
+        bgPanelLayout.setHorizontalGroup(
+            bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(bgPanelLayout.createSequentialGroup()
+                .addGap(32, 32, 32)
+                .addGroup(bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, bgPanelLayout.createSequentialGroup()
+                        .addComponent(tambahButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(batalButton, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(bgPanelLayout.createSequentialGroup()
+                        .addGroup(bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(namaItemLabel)
+                            .addComponent(jumlahLabel))
+                        .addGap(64, 64, 64)
+                        .addGroup(bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(namaItemTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(bgPanelLayout.createSequentialGroup()
+                                .addComponent(jumlahTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(satuanUnitLabel)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(satuanUnitComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap(43, Short.MAX_VALUE))
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(68, 68, 68)
-                .addComponent(jButton1)
-                .addContainerGap(481, Short.MAX_VALUE))
+        bgPanelLayout.setVerticalGroup(
+            bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(bgPanelLayout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addGroup(bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(namaItemTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(namaItemLabel))
+                .addGap(30, 30, 30)
+                .addGroup(bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jumlahLabel)
+                    .addGroup(bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jumlahTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(satuanUnitLabel)
+                        .addComponent(satuanUnitComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(62, 62, 62)
+                .addGroup(bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(tambahButton)
+                    .addComponent(batalButton))
+                .addContainerGap(52, Short.MAX_VALUE))
+        );
+
+        headingPanel.setBackground(new java.awt.Color(107, 31, 39));
+        headingPanel.setToolTipText("");
+
+        jLabel5.setFont(new java.awt.Font("Arial", 1, 48)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setText("Input Stock Dapur");
+
+        javax.swing.GroupLayout headingPanelLayout = new javax.swing.GroupLayout(headingPanel);
+        headingPanel.setLayout(headingPanelLayout);
+        headingPanelLayout.setHorizontalGroup(
+            headingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(headingPanelLayout.createSequentialGroup()
+                .addGap(32, 32, 32)
+                .addComponent(jLabel5)
+                .addContainerGap(43, Short.MAX_VALUE))
+        );
+        headingPanelLayout.setVerticalGroup(
+            headingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(headingPanelLayout.createSequentialGroup()
+                .addGap(35, 35, 35)
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(36, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(651, Short.MAX_VALUE))
+            .addComponent(headingPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(bgPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(22, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addComponent(headingPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(bgPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void namaItemTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_namaItemTextFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_namaItemTextFieldActionPerformed
+
+    private void batalButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_batalButtonActionPerformed
+        int input = JOptionPane.showConfirmDialog(null, "Yakin batal?",
+                "Iya", JOptionPane.YES_NO_OPTION);
+        // 0 is yakin; 1=ga
+        
+        if(input==0){
+            // close InputStockFrame jika yakin 
+            this.setVisible(false);
+        }
+    }//GEN-LAST:event_batalButtonActionPerformed
+
+    private void tambahButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tambahButtonActionPerformed
+        // TODO add your handling code here
+        
+        //Mengkonversi Mengverifikasi format input
+        boolean inputVarified = false;
+        
+        String _item = "";
+        int _jumlah = 0;
+        Object _satuanUnit = null;
+        boolean _statusKetersediaan = true; //false = kosong, true= ada; "ada" by default
+        
+        try 
+        {
+        //Mengammmbil String dari JtextFiled, mengkonversi tipe data variabel
+        _item = namaItemTextField.getText().trim();
+        _jumlah = Integer.parseInt(jumlahTextField.getText().trim());
+        _satuanUnit = satuanUnitComboBox.getSelectedItem();
+        
+        if (_item.isEmpty()){
+            javax.swing.JOptionPane.showMessageDialog(this,"Input NAMA ITEM tidak boleh kosong");
+        }
+        else{
+            inputVarified = true;
+        
+        }
+     
+        } 
+        catch (NumberFormatException e) {
+           javax.swing.JOptionPane.showMessageDialog(this,"format input JUMLAH tidak sesuai!"); 
+        
+        }
+        
+        if (inputVarified){
+            // jika input verivikasi update data stock (varibel publiknya)
+            TabelStockFrame.item.add(_item);
+            TabelStockFrame.jumlah.add(_jumlah);
+            TabelStockFrame.satuanUnit.add(_satuanUnit);
+             
+            if (TabelStockFrame.tableModel != null) {
+                TabelStockFrame.tableModel.addRow(new Object[]{
+                _item,
+                _jumlah,
+                _satuanUnit,
+                _statusKetersediaan
+            });
+    }   
+    
+
+    this.dispose();
+            
+            //close this frame
+            this.dispose();
+        }
+        
+        //TabelStockFrame.jumlah = Integer.parseInt(jumlahTextField.getText());
+    }//GEN-LAST:event_tambahButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -110,7 +283,16 @@ public class InputStockFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JButton batalButton;
+    private javax.swing.JPanel bgPanel;
+    private javax.swing.JPanel headingPanel;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jumlahLabel;
+    private javax.swing.JTextField jumlahTextField;
+    private javax.swing.JLabel namaItemLabel;
+    private javax.swing.JTextField namaItemTextField;
+    private javax.swing.JComboBox<String> satuanUnitComboBox;
+    private javax.swing.JLabel satuanUnitLabel;
+    private javax.swing.JButton tambahButton;
     // End of variables declaration//GEN-END:variables
 }
