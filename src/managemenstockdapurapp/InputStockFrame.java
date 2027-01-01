@@ -224,25 +224,29 @@ public class InputStockFrame extends javax.swing.JFrame {
         
         if (inputVarified){
             // jika input verivikasi update data stock (varibel publiknya)
-            TabelStockFrame.item.add(_item);
-            TabelStockFrame.jumlah.add(_jumlah);
-            TabelStockFrame.satuanUnit.add(_satuanUnit);
-             
+            ManagemenStockDapurApp Main = new ManagemenStockDapurApp();
+            Main.item.add(_item);
+            Main.jumlahBeli.add(_jumlah);
+            Main.satuanUnit.add(_satuanUnit);
+            Main.statusKetersediaan.add(_statusKetersediaan);   // ini yang kurang
+            
+            //refresh Tabel
             if (TabelStockFrame.tableModelUtama != null) {
-                TabelStockFrame.tableModelUtama.addRow(new Object[]{
-                _item,
-                _jumlah,
-                _satuanUnit,
+            TabelStockFrame.tableModelUtama.addRow(new Object[]{
+                _item, 
+                _jumlah, 
+                _satuanUnit, 
                 _statusKetersediaan
             });
-    }   
-    
+        }
+            System.out.println(Main.item);
+        }
 
     this.dispose();
             
             //close this frame
             this.dispose();
-        }
+
         
         //TabelStockFrame.jumlah = Integer.parseInt(jumlahTextField.getText());
     }//GEN-LAST:event_tambahButtonActionPerformed

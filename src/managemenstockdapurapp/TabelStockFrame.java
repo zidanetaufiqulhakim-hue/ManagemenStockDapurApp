@@ -19,24 +19,29 @@ public class TabelStockFrame extends javax.swing.JFrame {
      */
     
     public static DefaultTableModel tableModelUtama;
-    
-    // Initailisasi Array Publik agar variabel pada kolom tabel bisa digunakan pada seluruh Jframe lainya
-    public static ArrayList<String> item = new ArrayList<>();
-    public static ArrayList<Integer> jumlah = new ArrayList<>();
-    public static ArrayList<Object> satuanUnit = new ArrayList<>();
-    public static ArrayList<Boolean> statusKetersediaan = new ArrayList<>();
-    
-    public static int addedRow = 0;
-    
-    public static boolean isAddingNewRow = false;
-    
-    
+
     public TabelStockFrame() {
+        ManagemenStockDapurApp Main = new ManagemenStockDapurApp();
         initComponents();
-        tableModelUtama = (DefaultTableModel) StockDapurTable.getModel();
-        tableModelUtama.setRowCount(TabelStockFrame.addedRow);
         
+        if (tableModelUtama == null) {
+        // pertama kali dibuka, data dari ArrayList diambil, supaya tabel selalu ter-refresh
+        tableModelUtama = (DefaultTableModel) StockDapurTable.getModel();
+        for (int row = 0; row < ManagemenStockDapurApp.item.size(); row++) {
+            tableModelUtama.addRow(new Object[]{
+                Main.item.get(row),
+                Main.jumlahBeli.get(row),
+                Main.satuanUnit.get(row),
+                Main.statusKetersediaan.get(row)
+            });
         }
+    } else {
+        // sudah pernah dibuka: pasang lagi tabel yang lama
+        StockDapurTable.setModel(tableModelUtama);
+    }
+        
+}
+    
 
                
     /**

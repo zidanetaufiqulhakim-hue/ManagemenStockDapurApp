@@ -4,11 +4,19 @@
  */
 package managemenstockdapurapp;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author zhakim
  */
 public class ManagemenStockDapurApp {
+    public static boolean refreshingTabel = false;
+    
+    public static ArrayList<String> item = new ArrayList<>();
+    public static ArrayList<Integer> jumlahBeli = new ArrayList<>();
+    public static ArrayList<Object> satuanUnit = new ArrayList<>();
+    public static ArrayList<Boolean> statusKetersediaan = new ArrayList<>();
 
     /**
      * @param args the command line arguments
@@ -18,8 +26,6 @@ public class ManagemenStockDapurApp {
         yang pertama kali dimunculkan adalah loginFrame nya.
         
         */
-        
-        
         System.out.println("Main is running Sucessfully");
         LoginFrame login = new LoginFrame();
         login.setLocationRelativeTo(null);

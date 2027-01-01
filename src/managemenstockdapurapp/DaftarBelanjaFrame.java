@@ -19,28 +19,30 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
      */
     public DaftarBelanjaFrame() {
         initComponents();
-    tableModelBelanja = (DefaultTableModel) DaftarBelanjaTable.getModel();
-    tableModelBelanja.setRowCount(0);
+        tableModelBelanja = (DefaultTableModel) DaftarBelanjaTable.getModel();
+        tableModelBelanja.setRowCount(0);
+        ManagemenStockDapurApp Main = new ManagemenStockDapurApp();
 
-    DefaultTableModel modelStok = TabelStockFrame.tableModelUtama;
-    if (modelStok != null) {
-        int limit = Math.min(modelStok.getRowCount(), TabelStockFrame.statusKetersediaan.size());
-        for (int row = 0; row < limit; row++) {
-            Object statusObj = modelStok.getValueAt(row, 3);
-            boolean tersedia = Boolean.TRUE.equals(statusObj);
+        DefaultTableModel modelStok = TabelStockFrame.tableModelUtama;
+        if (modelStok != null) {
+            // limit berfungsi pengulangan tidak menyebakan IndexOutOfBounds dengan mengambil index yang tidak ada
+            int limit = Math.min(modelStok.getRowCount(), Main.statusKetersediaan.size());
+            for (int row = 0; row < limit; row++) {
+                Object statusObj = modelStok.getValueAt(row, 3);
+                boolean tersedia = Boolean.TRUE.equals(statusObj);
 
-            if (!tersedia) {
-                Object namaItem = modelStok.getValueAt(row, 0);
-                Object satuan = modelStok.getValueAt(row, 2);
+                if (!tersedia) {
+                    Object namaItem = modelStok.getValueAt(row, 0);
+                    Object satuan = modelStok.getValueAt(row, 2);
 
-                tableModelBelanja.addRow(new Object[]{
-                    namaItem,
-                    1,
-                    satuan,
-                    0.0,
-                    0.0,
-                    false
-                });
+                    tableModelBelanja.addRow(new Object[]{
+                        namaItem,
+                        1,
+                        satuan,
+                        0.0,
+                        0.0,
+                        false
+                    });
             }
         }
     }
