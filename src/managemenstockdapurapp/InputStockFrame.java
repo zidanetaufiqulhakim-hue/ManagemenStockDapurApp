@@ -228,8 +228,8 @@ public class InputStockFrame extends javax.swing.JFrame {
             TabelStockFrame.jumlah.add(_jumlah);
             TabelStockFrame.satuanUnit.add(_satuanUnit);
              
-            if (TabelStockFrame.tableModel != null) {
-                TabelStockFrame.tableModel.addRow(new Object[]{
+            if (TabelStockFrame.tableModelUtama != null) {
+                TabelStockFrame.tableModelUtama.addRow(new Object[]{
                 _item,
                 _jumlah,
                 _satuanUnit,

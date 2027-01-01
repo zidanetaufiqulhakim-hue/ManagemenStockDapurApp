@@ -4,20 +4,50 @@
  */
 package managemenstockdapurapp;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import java.util.ArrayList;
+import static managemenstockdapurapp.TabelStockFrame.tableModelUtama;
 
 /**
  *
  * @author zhakim
  */
 public class DaftarBelanjaFrame extends javax.swing.JFrame {
-
+    public static DefaultTableModel tableModelBelanja;
     /**
      * Creates new form DaftarBelanjaFrame
      */
     public DaftarBelanjaFrame() {
         initComponents();
-    }
+    tableModelBelanja = (DefaultTableModel) DaftarBelanjaTable.getModel();
+    tableModelBelanja.setRowCount(0);
 
+    DefaultTableModel modelStok = TabelStockFrame.tableModelUtama;
+    if (modelStok != null) {
+        int limit = Math.min(modelStok.getRowCount(), TabelStockFrame.statusKetersediaan.size());
+        for (int row = 0; row < limit; row++) {
+            Object statusObj = modelStok.getValueAt(row, 3);
+            boolean tersedia = Boolean.TRUE.equals(statusObj);
+
+            if (!tersedia) {
+                Object namaItem = modelStok.getValueAt(row, 0);
+                Object satuan = modelStok.getValueAt(row, 2);
+
+                tableModelBelanja.addRow(new Object[]{
+                    namaItem,
+                    1,
+                    satuan,
+                    0.0,
+                    0.0,
+                    false
+                });
+            }
+        }
+    }
+}
+        
+            
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -48,6 +78,7 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
         TotalHargaLabel = new javax.swing.JLabel();
         totalItemNominal = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
+        tambahDaftarButton = new javax.swing.JButton();
 
         jCheckBoxMenuItem1.setSelected(true);
         jCheckBoxMenuItem1.setText("jCheckBoxMenuItem1");
@@ -259,8 +290,13 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
                 .addGroup(TotalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1)
                     .addComponent(totalItemNominal))
-                .addContainerGap(10, Short.MAX_VALUE))
+                .addContainerGap(9, Short.MAX_VALUE))
         );
+
+        tambahDaftarButton.setBackground(new java.awt.Color(0, 102, 0));
+        tambahDaftarButton.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        tambahDaftarButton.setForeground(new java.awt.Color(255, 255, 255));
+        tambahDaftarButton.setText("+ Tambah");
 
         javax.swing.GroupLayout bgPanelLayout = new javax.swing.GroupLayout(bgPanel);
         bgPanel.setLayout(bgPanelLayout);
@@ -268,21 +304,26 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
             bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jScrollPane1)
             .addGroup(bgPanelLayout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addComponent(DaftarBelanjaHeading, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(bgPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(TotalPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(PengeleluranTeraslisasiPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(bgPanelLayout.createSequentialGroup()
+                        .addGap(25, 25, 25)
+                        .addComponent(DaftarBelanjaHeading, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(tambahDaftarButton))
+                    .addGroup(bgPanelLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(TotalPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(PengeleluranTeraslisasiPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         bgPanelLayout.setVerticalGroup(
             bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(bgPanelLayout.createSequentialGroup()
                 .addGap(26, 26, 26)
-                .addComponent(DaftarBelanjaHeading, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(bgPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(DaftarBelanjaHeading, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tambahDaftarButton))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -412,6 +453,7 @@ public class DaftarBelanjaFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel pengeluaranTerealisasiNominal;
+    private javax.swing.JButton tambahDaftarButton;
     private javax.swing.JLabel totalItemNominal;
     // End of variables declaration//GEN-END:variables
 }

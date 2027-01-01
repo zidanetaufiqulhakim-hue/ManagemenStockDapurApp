@@ -18,7 +18,7 @@ public class TabelStockFrame extends javax.swing.JFrame {
      * Creates new form TabelStockFrame
      */
     
-    public static DefaultTableModel tableModel;
+    public static DefaultTableModel tableModelUtama;
     
     // Initailisasi Array Publik agar variabel pada kolom tabel bisa digunakan pada seluruh Jframe lainya
     public static ArrayList<String> item = new ArrayList<>();
@@ -30,17 +30,15 @@ public class TabelStockFrame extends javax.swing.JFrame {
     
     public static boolean isAddingNewRow = false;
     
+    
     public TabelStockFrame() {
         initComponents();
-        tableModel = (DefaultTableModel) StockDapurTable.getModel();
-        tableModel.setRowCount(TabelStockFrame.addedRow);
+        tableModelUtama = (DefaultTableModel) StockDapurTable.getModel();
+        tableModelUtama.setRowCount(TabelStockFrame.addedRow);
         
-       
         }
 
-                 
-
-
+               
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
