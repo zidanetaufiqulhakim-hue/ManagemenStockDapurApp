@@ -33,7 +33,6 @@ public class HomeFrame extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         SideBarPanel = new javax.swing.JPanel();
         HomeButton = new javax.swing.JButton();
-        InputStockButton = new javax.swing.JButton();
         TabelStockButton = new javax.swing.JButton();
         StokBelanjaButton = new javax.swing.JButton();
         LogOutButton = new javax.swing.JButton();
@@ -63,15 +62,6 @@ public class HomeFrame extends javax.swing.JFrame {
         HomeButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 HomeButtonActionPerformed(evt);
-            }
-        });
-
-        InputStockButton.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        InputStockButton.setText("Input Stock");
-        InputStockButton.setPreferredSize(new java.awt.Dimension(131, 29));
-        InputStockButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                InputStockButtonActionPerformed(evt);
             }
         });
 
@@ -111,12 +101,10 @@ public class HomeFrame extends javax.swing.JFrame {
                 .addGroup(SideBarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(StokBelanjaButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(HomeButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(SideBarPanelLayout.createSequentialGroup()
-                        .addGroup(SideBarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(TabelStockButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(InputStockButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(LogOutButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(LogOutButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, SideBarPanelLayout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(TabelStockButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         SideBarPanelLayout.setVerticalGroup(
@@ -124,11 +112,9 @@ public class HomeFrame extends javax.swing.JFrame {
             .addGroup(SideBarPanelLayout.createSequentialGroup()
                 .addGap(67, 67, 67)
                 .addComponent(HomeButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(InputStockButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(TabelStockButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(StokBelanjaButton)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(LogOutButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -322,14 +308,6 @@ public class HomeFrame extends javax.swing.JFrame {
     }
     }//GEN-LAST:event_TambahSaldoButtonActionPerformed
 
-    private void InputStockButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InputStockButtonActionPerformed
-        // TODO add your handling code here:
-        InputStockFrame is = new InputStockFrame();
-        is.setLocationRelativeTo(null);
-        is.setVisible(true);
-        this.setVisible(false);
-    }//GEN-LAST:event_InputStockButtonActionPerformed
-
     private void TabelStockButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TabelStockButtonActionPerformed
         // TODO add your handling code here:
         TabelStockFrame ts = new TabelStockFrame();
@@ -385,7 +363,6 @@ public class HomeFrame extends javax.swing.JFrame {
     private javax.swing.JLabel HeadingLabel;
     private javax.swing.JButton HomeButton;
     private javax.swing.JTextField InputSaldoField;
-    private javax.swing.JButton InputStockButton;
     private javax.swing.JButton LogOutButton;
     private javax.swing.JLabel NominalPengeluaranLabel;
     private javax.swing.JLabel NominalSaldoLabel;
